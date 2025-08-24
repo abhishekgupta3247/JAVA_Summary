@@ -1,0 +1,441 @@
+============================================================================================
+					STRING (Immutable) 
+============================================================================================
+(can't be modified) 
+(so after any change stores in a new string variable so that's why use StringBuilder)
+(For concatenation use '+')
+(s3 = s1 + " " + s2)
+
+.toUpperCase()
+.toLowerCase()
+.trim()
+.strip()	=> removes extra space before and after the word
+.startsWith()
+.endsWith()
+.equalsIgnoreCase()
+.charAt()
+.valueOf()
+.replace()
+.contains()	=> ("abc")	SB doesn't have .conatins() instead use
+				sb.toString().contains(str.subString(i, i+1));
+.substring()
+.split(",")	=> will split the word of a sentence in an array wherever it'll see space
+.toCharArray()
+.isEmpty()
+.isBlank()
+.length()
+.compareTo()	=> Don't use == for comparison as == will sometimes return false if
+		new String("Tony") == new String("Tony"); 
+		so that's why use .compareTo()
+
+		For char use == as char is primitive
+		.equals() will work for word
+
+.indexOf()	=> .indexOf(Char ch)
+		   .indexOf(Char ch, int start)
+		   .indexOf(String str)
+		   .indexOf(String str, int start)
+.lastIndexOf()
+.repeat()
+.matches()	-> regex
+
+
+
+============================================================================================
+					
+============================================================================================
+
+
+
+String.valueOf(123)	/	Integer.toSTring(123)
+Integer.valueOf("123")	/	Integer.parseInt("123")
+.replace(old char, new char)
+	 old str , new str
+
+
+
+============================================================================================
+				STRINGBUILDER				
+============================================================================================
+
+
+
+StringBuilder sb = new StringBuilder("Tony");
+.charAt(index);
+.setCharAt(index, char);
+	    0,	  'p'
+.insert(index, char)
+	    2,	'n'
+	    0,	'a'
+.delete(start index (inclusive), end index (exclusive));
+.append('e')		String doesn'e have + to concatenate & store in a new str
+	"e"		str1 = "abc"
+			str2 = str1 + "d"
+			     = "abcd"
+.length();
+.reverse();
+.toString();
+
+sb.reverser().toString();
+sb.toString.equals(sb.reverse().toString());
+
+Convert char to int '1' -> int 1
+* Character.getNumericValue('1')
+
+
+============================================================================================
+				LIST (ARRAYLIST, LINKEDLIST)
+============================================================================================
+
+
+
+List<Integer> list = new ArrayList<>();
+			 LinkedList<>();
+
+list.add(2);
+System.out.println(list);
+	List<Integer> newList = new ArrayList<>();
+	newList.add(150);
+list.addAll(newList)
+	System.out.println(list); -> [2, 150]
+list.add(index, value);
+	   1	10
+list.remove(index);
+list.remove(Integer.valueOf(30)); -> If it contains any value 30 then only will be deleted
+list.clear
+list.contains(value); -> o/p boolean
+list.set(index, value); -> updates value of any index
+	  2,	100
+index.size();
+list.get(index);
+list.indexOf(value);
+* String[] arr = return list.toArray(new String[0]);
+
+3 ways to traverse
+------------------
+-> for
+-> for each
+-> iterator
+
+for(int i=0; i<list.size(); i++){
+	sout(list.get(i));
+}
+
+for(Integer element : list){
+	sout(element);
+}
+
+Interator<Integer> it = list.iterator();
+while(it.hasNext()){
+	sout(it.next);
+}
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+List<Integer> list = new ArrayList<>();
+Collections.min(list);
+Collections.max(list);
+Collections.frequency(list, 9); -> how many time 9 appeared in the list
+Collections.sort(list);					[9, 9, 9, 12, 29, 36]
+	If we want to sort in reverse
+Collections.sort(list, Comparator.reverseOrder());	[36, 29, 12, 9, 9, 9]
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+int[] arr = {6, 1, 8, 3, 4, 2, 5, 10, 7, 9};
+Arrays.sort(arr);
+sout(Arrays.toString(arr));
+int index = Arrays.binarySearch(arr,4);
+	sout(index)
+Arrays.fill(arr, 12);
+Arrays.sort(arr, 1, 5);
+		 |  |
+	 inclusive exclusive
+	from index  to index
+Arrays.sort(arr, Collections.reverseOrder());
+Arrays.equals(arr1, arrr2);
+
+
+
+============================================================================================
+					STACK (LIFO)
+============================================================================================
+
+
+
+Stack<String> animals = new Stack<>();
+animals.push("Lion");
+		Dog
+		Horse
+	sout(animals); -> [Lion, Dog, Horse]
+sout(animals.peek());  -> Horse	(as it is the last element it is at the top)
+animals.pop();		-> removes
+	sout(animals.peek()); -> Dog
+
+
+
+============================================================================================
+					QUEUE (FIFO)
+============================================================================================
+	
+
+    	     _ _ _ _
+Deletion <- |_|_|_|_| <- Addition
+	     |     |
+	    Front Rear
+	       Queue
+
+Queue<Integer> queue = new LinkedList<>();
+
+queue.offer(12);
+	    24
+	    36
+	sout(queue); -> 	[12, 24, 36]
+sout(queue.poll());  -> o/p 	12 -> removes
+	sout(queue); -> 	[24, 36]
+sout(queue.peek());  -> o/p 	24	(next inline to be popped)
+
+* others which we will not use bcoz if successful returns True
+  else throws an exception
+  .add()
+  .remove()
+  .element()
+
+All fns. will be same for PriorityQueue as well
+Queue<Integer> pq = new PriorityQueue<>(Comapartor.reverseOrder());
+Now it function like MaxHeap bcoz of that reverse comapartor
+Otherwise it would have worked like MinHeap
+
+
+
+============================================================================================
+					MAP
+============================================================================================
+
+
+
+Map<String, Integer> map = new HashMap<>();
+				TreeMap
+map.put("One", 1);
+	"Two", 2
+	"Three" 3
+map.remove(key);
+	"Three"
+map.putIfAbsent(key, value);
+		"Two"  23     -> it won't update Two to 23 as Two with 2 already exists
+sout(map.containsKey("One")); -> True
+sout(map.containsValue(3));   -> False as we removed
+sout(map.isEmpty());	      -> o/p boolean
+sout(map);		      {"One"=1, "Two"=2}
+map.get(key);			-> returns value
+
+for(Map.Entry<String, Integer> e : map.entrySet()){
+	sout(e);		four=4	One=1	Two=2
+	sout(e.getKey());	four	One	Two
+	sout(e.getValue());	4	1	2
+}
+
+
+		OR
+
+for(String key : map.keySet()){
+	sout(key);
+}
+
+for(Integer value : map.values()){
+	sout(value);
+}
+
+
+
+============================================================================================
+					JAVA STREAMS
+============================================================================================
+
+
+
+Arrays.stream(primitiveArray);
+stream.of(objectArray);
+
+integerList.stream()
+List/CollectionsName.stream()
+
+INTERMEDIATE OPERATIONS
+-----------------------
+.filter
+.map
+.flatMap
+.peek
+.distinct
+.sorted
+.skip
+.limit
+
+TERMINAL OPERATIONS
+-----------------------
+.reduce
+Collect
+	groupingBy
+	partioningBy
+.min
+.max
+findFirst
+anyMatch
+count
+sum
+
+.forEach(System.out::println);
+
+
+
+============================================================================================
+					Extras
+============================================================================================
+
+
+
+Const long M = 1000000007;
+10^9 + 7 =     1000000007;
+
+f=1
+f=(f+-i)%M
+return f;
+
+Array to List
+-------------
+return Arrays.asList(arr);
+
+List to Array
+------------
+
+
+0 to 127 -> Total 128 characters
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+num = [1, 2, 0, 0]	k=34	o/p: [1, 2, 3, 4]
+
+for(int i=0; i<nums.length; i++){
+	sb.append(nums[i]);
+}
+
+
+// *Use BigInteger to handle large numbers*
+BigInteger bigNum = new BigInteger(sb.toString());
+BigInteger bigK = BigInteger.valueOf(k);
+BigInteger sum = bigNum.add(bigK);
+
+List<Integer> ans = new ArrayList<>();
+
+// *Convert BigInteger to String to iterate over each digit*
+String sumStr = sum.toString();
+for(int i=0; i<sumStr.length(); i++){
+	ans.add(sumStr.charAt(i) - '0');
+}
+return ans;
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+public class RegexExample {
+    public static void main(String[] args) {
+        String pattern1 = ".*[a-zA-Z0-9$_+].*";
+        String pattern2 = "^[a-zA-Z0-9$_+]";
+
+        String testString1 = "hello_world!";
+        String testString2 = "$example";
+        String testString3 = "42+life";
+
+        System.out.println(testString1.matches(pattern1)); // true
+        System.out.println(testString1.matches(pattern2)); // true
+
+        System.out.println(testString2.matches(pattern1)); // true
+        System.out.println(testString2.matches(pattern2)); // true
+
+        System.out.println(testString3.matches(pattern1)); // true
+        System.out.println(testString3.matches(pattern2)); // true
+    }
+}
+
+SUMMARY
+-------
+
+.*[a-zA-Z0-9].*	=>	 Checks if the string contains any alphanumeric character.
+^[a-zA-Z0-9]	=>	 Checks if the string starts with an alphanumeric character.
+We can extend character classes by adding more characters inside the square brackets, e.g., [a-zA-Z0-9$_+].
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+for(String key = map.keySet()){
+	if(map.get(key)>1){
+		list.add(key);
+	}
+}
+return list;
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+* For accessing elements indexes we form a set
+  1st convert that into an arraylist
+
+  List<Integer> list = new ArrayList<Integer>(set);
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+(int) (Math.log10(num))+1;
+
+.nextInt()
+.nextFloat()
+.nextDouble()
+.next()		=> till a space occurs
+.nextLine()	=> all string input including spaces
+
+char
+	sc.next().charAt(0);
+	sc.next().trim.charAt(0);
+
+
+str.split("\\s+")	=> removes multiple spaces
+
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+ASCII CODING
+-----------
+
+A => 65		|	a => 97
+Z => 90		|	z => 122
+
+right shift 	a>>b	= a / 2^b
+left  shift	a<<b	= a x 2^b
